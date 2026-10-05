@@ -1,5 +1,7 @@
-# Visual Studio 2015 user specific files
+# Visual Studio user specific files and cache
 .vs/
+# Rider user specific files and cache
+.idea/
 
 # Compiled Object files
 *.slo
@@ -35,11 +37,13 @@
 *.xcodeproj
 *.xcworkspace
 *.sln
+*.slnx
 *.suo
 *.opensdf
 *.sdf
 *.VC.db
 *.VC.opendb
+.vsconfig
 
 # Precompiled Assets
 SourceArt/**/*.png
