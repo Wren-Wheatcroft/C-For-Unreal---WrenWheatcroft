@@ -3,25 +3,19 @@
 
 #include "MyFirstActor.h"
 
-// Sets default values
+#include "MaterialStatsCommon.h"
+#include "Components/BoxComponent.h"
+#include "Components/StaticMeshComponent.h"
+
 AMyFirstActor::AMyFirstActor()
 {
- 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = true;
-
-}
-
-// Called when the game starts or when spawned
-void AMyFirstActor::BeginPlay()
-{
-	Super::BeginPlay();
+_collider = CreateDefaultSubobject<UBoxComponent>(TEXT("CollisionBox"));
+	RootComponent = _collider;
 	
+	_staticMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("StaticMesh"));
+	_staticMesh->SetupAttachment(_collider);
 }
 
-// Called every frame
-void AMyFirstActor::Tick(float DeltaTime)
-{
-	Super::Tick(DeltaTime);
 
-}
+
 

@@ -6,7 +6,10 @@
 #include "GameFramework/Actor.h"
 #include "MyFirstActor.generated.h"
 
-UCLASS()
+class UBoxComponent;
+class UStaticMeshComponent;
+
+UCLASS(Abstract)
 class BLASTER_API AMyFirstActor : public AActor
 {
 	GENERATED_BODY()
@@ -14,13 +17,13 @@ class BLASTER_API AMyFirstActor : public AActor
 public:	
 	// Sets default values for this actor's properties
 	AMyFirstActor();
+	
+	private:
+	UPROPERTY(EditAnywhere)
+	TObjectPtr<UBoxComponent> _collider;
+	UPROPERTY(EditAnywhere)
+	TObjectPtr<UStaticMeshComponent> _staticMesh;
 
-protected:
-	// Called when the game starts or when spawned
-	virtual void BeginPlay() override;
 
-public:	
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
 
 };
