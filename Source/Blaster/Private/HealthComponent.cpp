@@ -19,7 +19,8 @@ UHealthComponent::UHealthComponent()
 void UHealthComponent::BeginPlay()
 {
 	Super::BeginPlay();
-
+	
+	GetOwner()->OnTakeAnyDamage.AddUniqueDynamic(this, &UHealthComponent::ApplyDamage);
 	// ...
 	
 }
@@ -27,6 +28,21 @@ void UHealthComponent::BeginPlay()
 float UHealthComponent::GetCurrentHealth_Implementation()
 {
 	return CurrentHealth;
+}
+
+void UHealthComponent::ApplyDamage_Implementation(AActor* DamagedActor, float Damage,
+	const class UDamageType* DamageType, class AController* InstigatedBy, AActor* DamageCauser)
+{
+	if (bIsDead || bIsInvulnerable)
+	{
+		return;
+	}
+	else
+	{
+		CurrentHealth = FMath::Clamp(CurrentHealth + Damage,0.0f, MaxHealth);
+		OnHealthModified.Broadcast(CurrentHealth > 0.0f, CurrentHealth, Damage, CurrentHealth / MaxHealth);
+		CheckDeath(InstigatedBy, DamageCauser);
+	}
 }
 
 void UHealthComponent::CheckDeath_Implementation(AController* instigator, AActor* causer)
