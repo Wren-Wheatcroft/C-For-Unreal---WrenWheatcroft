@@ -10,6 +10,7 @@
 /**
  * 
  */
+class UMainUiWidget;
 UCLASS(Abstract)
 class BLASTER_API ATankController : public APlayerController
 {
@@ -23,6 +24,10 @@ public:
 	TObjectPtr<UInputAction> TurnAction;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, category = Input)
 	TObjectPtr<UInputAction> FireAction;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = UserInterface)
+	TSubclassOf<UMainUiWidget> MainUI;
+	UPROPERTY(VisibleAnywhere, Category = UserInterface)
+	TObjectPtr<UMainUiWidget> MainUIRef;
 protected:
 	virtual void OnPossess(APawn* InPawn) override;
 	virtual void SetupInputComponent() override;

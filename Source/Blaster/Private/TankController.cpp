@@ -5,6 +5,9 @@
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
 #include "Inputable.h"
+#include "MainUiWidget.h"
+#include "Blueprint/UserWidget.h"
+#include "Tank.h"
 #include "Kismet/KismetSystemLibrary.h"
 
 void ATankController::OnPossess(APawn* InPawn)
@@ -27,7 +30,20 @@ void ATankController::OnPossess(APawn* InPawn)
 		}
 	}
 
+	if (MainUI)
+	{
+		MainUIRef = CreateWidget<UMainUiWidget, ATankController*>(
+			this, MainUI.Get());
+
+		MainUIRef->AddToViewport();
+		if (ATank* tank = Cast<ATank>(InPawn))
+		{
+			tank->OnHealthUpdated.AddUniqueDynamic(MainUIRef, &UMainUiWidget::UpdateHealthBar);
+		}
+		
+	}
 	SetShowMouseCursor(true);
+	
 }
 
 void ATankController::SetupInputComponent()
