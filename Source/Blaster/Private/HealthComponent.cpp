@@ -30,8 +30,16 @@ float UHealthComponent::GetCurrentHealth_Implementation()
 	return CurrentHealth;
 }
 
+void UHealthComponent::ResetHealth_Implementation()
+{
+	CurrentHealth = MaxHealth;
+	bIsDead = false;
+	bIsInvulnerable = false;
+	OnHealthModified.Broadcast(CurrentHealth > 0.0f, CurrentHealth, 0.0f, 1.0f);
+}
+
 void UHealthComponent::ApplyDamage_Implementation(AActor* DamagedActor, float Damage,
-	const class UDamageType* DamageType, class AController* InstigatedBy, AActor* DamageCauser)
+                                                  const class UDamageType* DamageType, class AController* InstigatedBy, AActor* DamageCauser)
 {
 	if (bIsDead || bIsInvulnerable)
 	{
@@ -39,7 +47,7 @@ void UHealthComponent::ApplyDamage_Implementation(AActor* DamagedActor, float Da
 	}
 	else
 	{
-		CurrentHealth = FMath::Clamp(CurrentHealth + Damage,0.0f, MaxHealth);
+		CurrentHealth = FMath::Clamp(CurrentHealth - Damage,0.0f, MaxHealth);
 		OnHealthModified.Broadcast(CurrentHealth > 0.0f, CurrentHealth, Damage, CurrentHealth / MaxHealth);
 		CheckDeath(InstigatedBy, DamageCauser);
 	}
@@ -50,6 +58,7 @@ void UHealthComponent::CheckDeath_Implementation(AController* instigator, AActor
 	if (CurrentHealth <= 0.0f)
 	{
 		bIsDead = true;
+		OnDeath.Broadcast(instigator, causer);
 	}
 	//Event Dispatcher Call Here.
 }
